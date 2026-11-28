@@ -12,6 +12,7 @@ int main(int argc, char** argv) {
 	CoinDetector detector;
 
 	auto dets = detector.detect(img);
+	detector.filterOutliers(dets);
 	detector.drawDetections(img, dets);
 
 	cv::imshow("Result", img);
@@ -20,3 +21,5 @@ int main(int argc, char** argv) {
 
 	return 0;
 }
+
+ 

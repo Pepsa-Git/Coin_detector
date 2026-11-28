@@ -1,7 +1,10 @@
 #pragma once
 
 #include <opencv2/opencv.hpp>
+#include <algorithm>
+
 #include "Types.h"
+
 
 class CoinDetector {
 public:
@@ -11,6 +14,8 @@ public:
 
 	std::vector<Coin> detect(const cv::Mat& image);
 	void drawDetections(cv::Mat& image, const std::vector<Coin>& detections);
+
+	void filterOutliers(std::vector<Coin>& dets);
 
 private:
 	double dp_, minDist_, param1_, param2_;

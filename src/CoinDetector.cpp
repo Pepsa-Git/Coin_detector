@@ -1,5 +1,6 @@
 #include "CoinDetector.h"
 
+
 CoinDetector::CoinDetector(double dp, double minDist,
 						   double param1, double param2,
 						   int minRadius, int maxRadius)
@@ -22,12 +23,12 @@ std::vector<Coin> CoinDetector::detect(const cv::Mat& image) {
 	cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
 	cv::medianBlur(gray, blurred, 7);
 
-	int minRadius = img.cols * 0.02;
-	int maxRadius = img.cols * 0.15;
+	int minRadius = static_cast<int>(img.cols * 0.05);
+	int maxRadius = static_cast<int>(img.cols * 0.60);
 
 	std::vector<cv::Vec3f> circles;
 	cv::HoughCircles(blurred, circles, cv::HOUGH_GRADIENT, 1,
-					  minRadius * 2.0, 100, 70, minRadius, maxRadius);
+					 minRadius * 2.0, 100, 70, minRadius, maxRadius);
 
 	std::vector<Coin> result;
 	result.reserve(circles.size());
@@ -37,6 +38,8 @@ std::vector<Coin> CoinDetector::detect(const cv::Mat& image) {
 		result.emplace_back(c[0] * invScale, c[1] * invScale, c[2] * invScale);
 	}
 	
+	
+
 	return result;
 }
 
@@ -47,4 +50,26 @@ void CoinDetector::drawDetections(cv::Mat& image, const std::vector<Coin>& detec
 		cv::circle(image, cv::Point(cvRound(d.x), cvRound(d.y)),
 				   5, cv::Scalar(255, 0, 0), -1);
 	}
+}
+
+void CoinDetector::filterOutliers(std::vector<Coin>& dets) {
+	if (dets.empty()) return;
+
+	std::vector<float> radii;
+	radii.reserve(dets.size());
+	for (const auto& d : dets) { 
+		radii.push_back(d.radius); 
+	}
+	
+	size_t mid = radii.size() / 2;
+	std::nth_element(radii.begin(), radii.begin() + mid, radii.end());
+
+	float median = radii[mid];
+	float lower_thresh = median * 0.7f;
+	float upper_thresh = median * 1.3f;
+
+	dets.erase(std::remove_if(dets.begin(), dets.end(), [&](const Coin& d) { 
+			return d.radius < lower_thresh || d.radius > upper_thresh; 
+		}),
+		dets.end());
 }
