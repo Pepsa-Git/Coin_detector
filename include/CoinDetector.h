@@ -8,9 +8,9 @@
 
 class CoinDetector {
 public:
-	CoinDetector(double dp = 1.0, double minDist = 50.0,
-				 double param1 = 100.0, double param2 = 70.0,
-				 int minRadius = 70, int maxRadius = 400);
+	CoinDetector(double dp = 1.0, double minDist = 60.0,
+				 double param1 = 100.0, double param2 = 85.0,
+				 int minRadius = 10, int maxRadius = 430);
 
 	std::vector<Coin> detect(const cv::Mat& image);
 	void drawDetections(cv::Mat& image, const std::vector<Coin>& detections);

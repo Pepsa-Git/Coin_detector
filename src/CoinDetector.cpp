@@ -23,12 +23,12 @@ std::vector<Coin> CoinDetector::detect(const cv::Mat& image) {
 	cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
 	cv::medianBlur(gray, blurred, 7);
 
-	int minRadius = static_cast<int>(img.cols * 0.05);
-	int maxRadius = static_cast<int>(img.cols * 0.60);
+	int minRadius = static_cast<int>(img.cols * 0.01);
+	int maxRadius = static_cast<int>(img.cols * 0.43);
 
 	std::vector<cv::Vec3f> circles;
 	cv::HoughCircles(blurred, circles, cv::HOUGH_GRADIENT, 1,
-					 minRadius * 2.0, 100, 70, minRadius, maxRadius);
+					 minRadius * 6.0, 100, 85, minRadius, maxRadius);
 
 	std::vector<Coin> result;
 	result.reserve(circles.size());
@@ -65,8 +65,8 @@ void CoinDetector::filterOutliers(std::vector<Coin>& dets) {
 	std::nth_element(radii.begin(), radii.begin() + mid, radii.end());
 
 	float median = radii[mid];
-	float lower_thresh = median * 0.7f;
-	float upper_thresh = median * 1.3f;
+	float lower_thresh = median * 0.60f;
+	float upper_thresh = median * 1.40f;
 
 	dets.erase(std::remove_if(dets.begin(), dets.end(), [&](const Coin& d) { 
 			return d.radius < lower_thresh || d.radius > upper_thresh; 
