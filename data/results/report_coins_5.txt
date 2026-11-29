@@ -1,0 +1,10 @@
+Number of coins: 9
+x = 505; y = 301; radius = 49
+x = 69; y = 328; radius = 47
+x = 220; y = 145; radius = 46
+x = 717; y = 201; radius = 42
+x = 364; y = 127; radius = 48
+x = 545; y = 136; radius = 55
+x = 366; y = 313; radius = 39
+x = 216; y = 321; radius = 41
+x = 667; y = 318; radius = 39

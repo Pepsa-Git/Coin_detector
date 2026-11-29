@@ -1,0 +1,20 @@
+Number of coins: 19
+x = 631; y = 63; radius = 50
+x = 635; y = 201; radius = 50
+x = 639; y = 341; radius = 50
+x = 343; y = 204; radius = 49
+x = 486; y = 203; radius = 50
+x = 490; y = 341; radius = 50
+x = 350; y = 345; radius = 49
+x = 489; y = 62; radius = 50
+x = 644; y = 475; radius = 49
+x = 352; y = 63; radius = 50
+x = 68; y = 203; radius = 49
+x = 72; y = 343; radius = 48
+x = 203; y = 206; radius = 48
+x = 206; y = 340; radius = 48
+x = 67; y = 468; radius = 47
+x = 490; y = 477; radius = 50
+x = 205; y = 472; radius = 48
+x = 348; y = 462; radius = 48
+x = 199; y = 66; radius = 49

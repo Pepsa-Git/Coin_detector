@@ -2,6 +2,7 @@
 
 #include <opencv2/core.hpp>
 
+
 struct Coin {
 	float x;
 	float y;

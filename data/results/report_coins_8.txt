@@ -1,0 +1,15 @@
+Number of coins: 14
+x = 399; y = 336; radius = 55
+x = 229; y = 117; radius = 58
+x = 355; y = 116; radius = 58
+x = 510; y = 338; radius = 57
+x = 287; y = 338; radius = 56
+x = 228; y = 429; radius = 45
+x = 402; y = 226; radius = 53
+x = 426; y = 437; radius = 45
+x = 327; y = 433; radius = 46
+x = 189; y = 233; radius = 54
+x = 509; y = 228; radius = 54
+x = 175; y = 341; radius = 55
+x = 478; y = 117; radius = 57
+x = 294; y = 229; radius = 54

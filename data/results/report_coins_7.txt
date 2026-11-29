@@ -1,0 +1,2 @@
+Number of coins: 1
+x = 403; y = 392; radius = 333
