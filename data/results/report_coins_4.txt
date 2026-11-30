@@ -1,7 +1,0 @@
-Number of coins: 6
-x = 210; y = 63; radius = 62
-x = 142; y = 167; radius = 63
-x = 203; y = 279; radius = 59
-x = 271; y = 172; radius = 61
-x = 330; y = 286; radius = 65
-x = 73; y = 276; radius = 66

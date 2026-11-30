@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <map>
 
 #include "CoinDetector.h"
 #include "ReportGenerator.h"
@@ -35,6 +36,9 @@ int main(int argc, char** argv) {
 
 	std::string firstArg = argv[1];
 
+	// ==========================================
+	// Evaluation of metrics
+	// ==========================================
 	if (firstArg == "--evaluate") {
 		if (argc < 4) {
 			std::cerr << "Error: for evaluation of quality metrics two paths are expected (True coordinates and predictions).\n";
@@ -56,15 +60,47 @@ int main(int argc, char** argv) {
 		}
 
 		PerformanceEvaluator evaluator;
+		int totalTP = 0, totalFP = 0, totalFN = 0;
 
-		Metrics metrics = evaluator.evaluate(pred, gt, 10.0);
+		for (const auto& gtPair : gt) {
+			std::string imgName = gtPair.first;
+			auto gtCoins = gtPair.second;
+
+			std::vector<Coin> predCoins;
+
+			if (pred.find(imgName) != pred.end()) {
+				predCoins = pred[imgName];
+			}
+
+			Metrics m = evaluator.evaluate(predCoins, gtCoins, 10.0);
+
+			totalTP += m.TP;
+			totalFP += m.FP;
+			totalFN += m.FN;
+
+			std::cout << "[" << imgName << "] TP: " << m.TP;
+			std::cout << ", FP: " << m.FP << ", FN: " << m.FN << "\n";
+		}
+
+		Metrics totalM;
+
+		totalM.TP = totalTP; totalM.FP = totalFP; totalM.FN = totalFN;
+		totalM.precision = (totalTP + totalFP) ? static_cast<double>(totalTP) / (totalTP + totalFP) : 0.0;
+		totalM.recall = (totalTP + totalFN) ? static_cast<double>(totalTP) / (totalTP + totalFN) : 0.0;
+
+		if (totalM.precision + totalM.recall > 0) {
+			totalM.f1 = 2 * ((totalM.precision * totalM.recall) / (totalM.precision + totalM.recall));
+		}
 
 		std::cout << "/n";
-		evaluator.printReport(metrics, "Evaluation Results");
+		evaluator.printReport(totalM, "Evaluation Results");
 
 		return 0;
 	}
 
+	// ==========================================
+	// Detection
+	// ==========================================
 	std::string inputPath = firstArg;
 	std::string searchPattern = inputPath;
 
@@ -91,6 +127,7 @@ int main(int argc, char** argv) {
 	CoinDetector detector;
 
 	std::string outDir = "../../../data/results/";
+	std::map<std::string, std::vector<Coin>> allPredictions;
 
 	for (const auto& imgPath : imgPaths) {
 		cv::Mat img = cv::imread(imgPath);
@@ -101,16 +138,18 @@ int main(int argc, char** argv) {
 		auto dets = detector.detect(img);
 		detector.filterOutliers(dets);
 
+		allPredictions[filename] = dets;
+
 		ReportGenerator::printToConsole(dets, filename);
-		std::string outTxtPath = outDir + "report_" + filename + ".txt";
-		ReportGenerator::saveToFile(dets, outTxtPath);
 
 		detector.drawDetections(img, dets);
 		std::string outImgPath = outDir + "result_" + filename + ".png";
 		cv::imwrite(outImgPath, img);
 	}
 
-	std::cout << "\nProcessing finished. Reports and images are saved.\n";
+	ReportGenerator::saveBatchToFile(allPredictions, outDir + "predictions.txt");
+
+	std::cout << "\nProcessing finished. Report and images are saved.\n";
 
 	return 0;
 }

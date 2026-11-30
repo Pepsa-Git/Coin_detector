@@ -50,7 +50,7 @@ Metrics PerformanceEvaluator::evaluate(const std::vector<Coin>& pred,
 void PerformanceEvaluator::printReport(const Metrics& m, const std::string& datasetName) {
 	std::cout << "\n--- " << datasetName << " ---\n";
 	std::cout << "TP: " << m.TP << ", FP: " << m.FP << ", FN: " << m.FN << "\n";
-	std::cout << "Precision: " << m.precision * 100 << "%\n";
-	std::cout << "Recall: " << m.recall * 100 << "%\n";
-	std::cout << "F1-score: " << m.f1 * 100 << "%\n";
+	std::cout << "Precision: " << (m.precision * 100) << "%\n";
+	std::cout << "Recall: " << (m.recall * 100) << "%\n";
+	std::cout << "F1-score: " << (m.f1 * 100) << "%\n";
 }

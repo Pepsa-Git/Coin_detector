@@ -1,4 +1,4 @@
-___Coins_1
+___coins_1
 Number of coins: 9
 x = 318; y = 686; radius = 85
 x = 660; y = 321; radius = 84
@@ -9,7 +9,8 @@ x = 162; y = 331; radius = 82
 x = 123; y = 565; radius = 82
 x = 241; y = 137; radius = 81
 x = 365; y = 635; radius = 86
-___Coins_2
+
+___coins_2
 Number of coins: 7
 x = 76; y = 141; radius = 51
 x = 144; y = 58; radius = 54
@@ -21,7 +22,8 @@ x = 176; y = 256; radius = 56
 x = 147; y = 146; radius = 56
 x = 78; y = 69; radius = 54
 x = 226; y = 81; radius = 54
-___Coins_3
+
+___coins_3
 Number of coins: 9
 x = 675; y = 469; radius = 119
 x = 379; y = 128; radius = 127
@@ -32,7 +34,8 @@ x = 173; y = 277; radius = 111
 x = 603; y = 242; radius = 112
 x = 320; y = 694; radius = 112
 x = 825; y = 279; radius = 101
-___Coins_4
+
+___coins_4
 Number of coins: 6
 x = 210; y = 63; radius = 62
 x = 142; y = 167; radius = 63
@@ -40,7 +43,8 @@ x = 203; y = 279; radius = 59
 x = 271; y = 172; radius = 61
 x = 330; y = 286; radius = 65
 x = 73; y = 276; radius = 66
-___Coins_5
+
+___coins_5
 Number of coins: 9
 x = 505; y = 301; radius = 49
 x = 69; y = 328; radius = 47
@@ -52,7 +56,8 @@ x = 366; y = 313; radius = 39
 x = 216; y = 321; radius = 41
 x = 667; y = 318; radius = 39
 x = 61; y = 173; radius = 41
-___Coins_6
+
+___coins_6
 Number of coins: 12
 x = 1015; y = 968; radius = 277
 x = 2268; y = 973; radius = 286
@@ -66,10 +71,12 @@ x = 343; y = 1601; radius = 280
 x = 338; y = 960; radius = 271
 x = 1023; y = 345; radius = 273
 x = 2277; y = 343; radius = 287
-___Coins_7
+
+___coins_7
 Number of coins: 1
 x = 403; y = 392; radius = 333
-___Coins_8
+
+___coins_8
 Number of coins: 14
 x = 399; y = 336; radius = 55
 x = 229; y = 117; radius = 58
@@ -85,7 +92,8 @@ x = 509; y = 228; radius = 54
 x = 175; y = 341; radius = 55
 x = 478; y = 117; radius = 57
 x = 294; y = 229; radius = 54
-___Coins_9
+
+___coins_9
 Number of coins: 9
 x = 403; y = 483; radius = 67
 x = 249; y = 189; radius = 66
@@ -96,7 +104,8 @@ x = 112; y = 330; radius = 61
 x = 258; y = 479; radius = 63
 x = 254; y = 338; radius = 66
 x = 112; y = 473; radius = 66
-___Coins_10
+
+___coins_10
 Number of coins: 20
 x = 631; y = 63; radius = 50
 x = 635; y = 201; radius = 50

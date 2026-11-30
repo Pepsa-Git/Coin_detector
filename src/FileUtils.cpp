@@ -5,25 +5,34 @@
 #include "FileUtils.h"
 
 
-std::vector<Coin> FileUtils::LoadCoinsFromTxt(const std::string& filepath) {
-	std::vector<Coin> coins;
+std::map<std::string, std::vector<Coin>> FileUtils::LoadCoinsFromTxt(const std::string& filepath) {
+	std::map<std::string, std::vector<Coin>> coinsData;
 	std::ifstream file(filepath);
 
 	if (!file.is_open()) {
 		std::cerr << "Error: unable to open the file " << filepath << "\n";
-		return coins;
+		return coinsData;
 	}
 
 	std::string line;
-
-	std::getline(file, line);
+	std::string currentImageName = "";
 
 	while (std::getline(file, line)) {
-		float x, y, r;
-		if (sscanf(line.c_str(), "x = %f; y = %f; radius = %f", &x, &y, &r) == 3) {
-			coins.emplace_back(x, y, r);
+		if (line.empty()) continue;
+
+		if (line.rfind("___", 0) == 0) {
+			currentImageName = line.substr(2);
+			coinsData[currentImageName] = std::vector<Coin>();
 		}
+
+		else if (line.rfind("x =", 0) == 0 && !currentImageName.empty()) {
+			float x, y, r;
+			if (sscanf(line.c_str(), "x = %f; y = %f; radius = %f", &x, &y, &r) == 3) {
+				coinsData[currentImageName].emplace_back(x, y, r);
+			}
+		}
+		
 	}
 	
-	return coins;
+	return coinsData;
 }
