@@ -21,6 +21,7 @@ std::vector<Coin> CoinDetector::detect(const cv::Mat& image) {
 
 	cv::Mat gray, blurred;
 	cv::cvtColor(img, gray, cv::COLOR_BGR2GRAY);
+
 	cv::medianBlur(gray, blurred, 7);
 
 	int minRadius = static_cast<int>(img.cols * 0.01);

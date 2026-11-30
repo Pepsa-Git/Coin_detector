@@ -14,7 +14,7 @@
 void printUsage() {
 	std::cout << "Instructions:\n";
 	std::cout << "1. Coin detection: CoinDetector.exe <path_to_file_or_folder>\n";
-	std::cout << "2. Evaluation of quality metrics: CoinDetector.exe --evaluate <path_to_file_with_true_coordinates> <path_to_file_with_predictions";
+	std::cout << "2. Evaluation of quality metrics: CoinDetector.exe --evaluate <path_to_file_with_true_coordinates> <path_to_file_with_predictions\n";
 }
 
 std::string getFileName(const std::string& fullPath) {
@@ -98,13 +98,14 @@ int main(int argc, char** argv) {
 		return 0;
 	}
 
+
 	// ==========================================
 	// Detection
 	// ==========================================
 	std::string inputPath = firstArg;
 	std::string searchPattern = inputPath;
 
-	if (inputPath.find(".jpg") == std::string::npos &&
+	if (inputPath.find(".png") == std::string::npos &&
 		inputPath.find(".jpg") == std::string::npos &&
 		inputPath.find(".jpeg") == std::string::npos) {
 		
