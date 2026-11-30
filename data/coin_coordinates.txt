@@ -1,0 +1,120 @@
+___Coins_1
+Number of coins: 9
+x = 318; y = 686; radius = 85
+x = 660; y = 321; radius = 84
+x = 341; y = 226; radius = 84
+x = 481; y = 389; radius = 82
+x = 228; y = 526; radius = 81
+x = 162; y = 331; radius = 82
+x = 123; y = 565; radius = 82
+x = 241; y = 137; radius = 81
+x = 365; y = 635; radius = 86
+___Coins_2
+Number of coins: 7
+x = 76; y = 141; radius = 51
+x = 144; y = 58; radius = 54
+x = 76; y = 228; radius = 50
+x = 227; y = 126; radius = 52
+x = 155; y = 213; radius = 53
+x = 257; y = 187; radius = 47
+x = 176; y = 256; radius = 56
+x = 147; y = 146; radius = 56
+x = 78; y = 69; radius = 54
+x = 226; y = 81; radius = 54
+___Coins_3
+Number of coins: 9
+x = 675; y = 469; radius = 119
+x = 379; y = 128; radius = 127
+x = 583; y = 707; radius = 132
+x = 126; y = 514; radius = 125
+x = 391; y = 430; radius = 138
+x = 173; y = 277; radius = 111
+x = 603; y = 242; radius = 112
+x = 320; y = 694; radius = 112
+x = 825; y = 279; radius = 101
+___Coins_4
+Number of coins: 6
+x = 210; y = 63; radius = 62
+x = 142; y = 167; radius = 63
+x = 203; y = 279; radius = 59
+x = 271; y = 172; radius = 61
+x = 330; y = 286; radius = 65
+x = 73; y = 276; radius = 66
+___Coins_5
+Number of coins: 9
+x = 505; y = 301; radius = 49
+x = 69; y = 328; radius = 47
+x = 220; y = 145; radius = 46
+x = 717; y = 201; radius = 42
+x = 364; y = 127; radius = 48
+x = 545; y = 136; radius = 55
+x = 366; y = 313; radius = 39
+x = 216; y = 321; radius = 41
+x = 667; y = 318; radius = 39
+x = 61; y = 173; radius = 41
+___Coins_6
+Number of coins: 12
+x = 1015; y = 968; radius = 277
+x = 2268; y = 973; radius = 286
+x = 992; y = 1604; radius = 252
+x = 1643; y = 973; radius = 283
+x = 1633; y = 1604; radius = 277
+x = 2279; y = 1614; radius = 269
+x = 340; y = 343; radius = 282
+x = 1638; y = 345; radius = 272
+x = 343; y = 1601; radius = 280
+x = 338; y = 960; radius = 271
+x = 1023; y = 345; radius = 273
+x = 2277; y = 343; radius = 287
+___Coins_7
+Number of coins: 1
+x = 403; y = 392; radius = 333
+___Coins_8
+Number of coins: 14
+x = 399; y = 336; radius = 55
+x = 229; y = 117; radius = 58
+x = 355; y = 116; radius = 58
+x = 510; y = 338; radius = 57
+x = 287; y = 338; radius = 56
+x = 228; y = 429; radius = 45
+x = 402; y = 226; radius = 53
+x = 426; y = 437; radius = 45
+x = 327; y = 433; radius = 46
+x = 189; y = 233; radius = 54
+x = 509; y = 228; radius = 54
+x = 175; y = 341; radius = 55
+x = 478; y = 117; radius = 57
+x = 294; y = 229; radius = 54
+___Coins_9
+Number of coins: 9
+x = 403; y = 483; radius = 67
+x = 249; y = 189; radius = 66
+x = 385; y = 198; radius = 67
+x = 106; y = 192; radius = 61
+x = 396; y = 341; radius = 67
+x = 112; y = 330; radius = 61
+x = 258; y = 479; radius = 63
+x = 254; y = 338; radius = 66
+x = 112; y = 473; radius = 66
+___Coins_10
+Number of coins: 20
+x = 631; y = 63; radius = 50
+x = 635; y = 201; radius = 50
+x = 639; y = 341; radius = 50
+x = 343; y = 204; radius = 49
+x = 486; y = 203; radius = 50
+x = 490; y = 341; radius = 50
+x = 350; y = 345; radius = 49
+x = 489; y = 62; radius = 50
+x = 644; y = 475; radius = 49
+x = 352; y = 63; radius = 50
+x = 68; y = 203; radius = 49
+x = 72; y = 343; radius = 48
+x = 203; y = 206; radius = 48
+x = 206; y = 340; radius = 48
+x = 67; y = 468; radius = 47
+x = 490; y = 477; radius = 50
+x = 205; y = 472; radius = 48
+x = 348; y = 462; radius = 48
+x = 63; y = 69; radius = 51
+x = 198; y = 66; radius = 50
