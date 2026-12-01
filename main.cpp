@@ -72,7 +72,7 @@ int main(int argc, char** argv) {
 				predCoins = pred[imgName];
 			}
 
-			Metrics m = evaluator.evaluate(predCoins, gtCoins, 10.0);
+			Metrics m = evaluator.evaluate(predCoins, gtCoins, 0.65);
 
 			totalTP += m.TP;
 			totalFP += m.FP;
@@ -130,6 +130,8 @@ int main(int argc, char** argv) {
 	std::string outDir = "../../../data/results/";
 	std::map<std::string, std::vector<Coin>> allPredictions;
 
+	auto totalNumber = 0;
+
 	for (const auto& imgPath : imgPaths) {
 		cv::Mat img = cv::imread(imgPath);
 		if (img.empty()) continue;
@@ -146,11 +148,17 @@ int main(int argc, char** argv) {
 		detector.drawDetections(img, dets);
 		std::string outImgPath = outDir + "result_" + filename + ".png";
 		cv::imwrite(outImgPath, img);
+
+		cv::imshow("Result", img);
+		cv::waitKey(0);
+
+		totalNumber += dets.size();
 	}
 
 	ReportGenerator::saveBatchToFile(allPredictions, outDir + "predictions.txt");
 
 	std::cout << "\nProcessing finished. Report and images are saved.\n";
+	std::cout << "\nTotal number of predicted coins " << totalNumber << "\n";
 
 	return 0;
 }

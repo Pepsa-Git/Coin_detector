@@ -16,7 +16,7 @@ class PerformanceEvaluator {
 public:
 	Metrics evaluate(const std::vector<Coin>& pred,
 		const std::vector<Coin>& gt,
-		double matchThreshold = 10.0);
+		double iouThreshold = 0.65);
 
 	void printReport(const Metrics& m, const std::string& datasetName = "");
 };

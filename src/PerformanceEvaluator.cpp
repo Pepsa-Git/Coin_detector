@@ -1,27 +1,52 @@
 #include <cmath>
 #include <algorithm>
 #include <iostream>
+#include <opencv2/core.hpp>
 
 #include "PerformanceEvaluator.h"
 
 
+double calculateIoU(const Coin& pred, const Coin& gt) {
+	cv::Rect rectPred(
+		cvRound(pred.x - pred.radius),
+		cvRound(pred.y - pred.radius),
+		cvRound(pred.radius * 2),
+		cvRound(pred.radius * 2)
+	);
+
+	cv::Rect rectGt(
+		cvRound(gt.x - gt.radius),
+		cvRound(gt.y - gt.radius),
+		cvRound(gt.radius * 2),
+		cvRound(gt.radius * 2)
+	);
+
+	cv::Rect intersection = rectPred & rectGt;
+
+	double intersectionArea = intersection.area();
+	if (intersectionArea == 0) return 0.0;
+
+	double unionArea = rectPred.area() + rectGt.area() - intersectionArea;
+
+	return intersectionArea / unionArea;
+}
+
 Metrics PerformanceEvaluator::evaluate(const std::vector<Coin>& pred,
-	const std::vector<Coin>& gt, double matchThreshold) {
+	const std::vector<Coin>& gt, double iouThreshold) {
 
 	Metrics m;
 	std::vector<bool> gtMatched(gt.size(), false);
 
 	for (const auto& p : pred) {
-		double bestDist = 1e9;
+		double bestIoU = 0.0;
 		int bestIdx = -1;
 
 		for (size_t i = 0; i < gt.size(); ++i) {
 			if (gtMatched[i]) continue;
-			double dx = p.x - gt[i].x, dy = p.y - gt[i].y;
-			double dist = std::sqrt(dx * dx + dy * dy);
+			double iou = calculateIoU(p, gt[i]);
 
-			if (dist < bestDist && dist < matchThreshold) {
-				bestDist = dist;
+			if (iou >= iouThreshold && iou > bestIoU) {
+				bestIoU = iou;
 				bestIdx = static_cast<int>(i);
 			}
 		}
